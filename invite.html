@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nishit & Heli · Wedding Invitation</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Pinyon+Script&family=Caveat:wght@500;700&family=Jost:wght@400;500&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+/* Print layout for the downloadable PDF. Built by `npm run pdf` from this page; same colours, fonts and content as the site. */
+@page{size:5.5in 9.5in;margin:0}
+html,body{background:#ddd;padding:0;overflow:visible}
+@media print{html,body{background:none}}
+body{display:flex;flex-direction:column;align-items:center;gap:24px;padding:24px 0}
+@media print{body{gap:0;padding:0}}
+.page{position:relative;width:5.5in;height:9.5in;overflow:hidden;break-after:page;display:flex;flex-direction:column;align-items:center;text-align:center;padding:52px 40px 0;isolation:isolate;background:#FBF4EA}
+.page:last-child{break-after:auto}
+.page::before{content:"";position:absolute;inset:0;z-index:-2;background:url(assets/bg/wc-warm.jpg) center/cover}
+.page.lilac::before{background-image:url(assets/bg/wc-lilac.jpg)}
+.page.warmb::before{background-image:url(assets/bg/wc-warm-b.jpg)}
+.page::after{content:"";position:absolute;inset:0;z-index:-1;background:rgba(251,244,234,.55)}
+.page .frame{position:absolute;inset:14px;border:1px solid rgba(184,137,59,.45);border-radius:6px;pointer-events:none}
+.page .sky{position:absolute;left:0;right:0;bottom:6px;width:100%;z-index:-1}
+
+/* static (already inked) monogram */
+.mono{width:150px}
+.mono circle{fill:none;stroke:var(--gold);stroke-width:1.2;stroke-dasharray:4 6}
+.mono text{font-family:var(--script);font-size:150px;fill:var(--plum)}
+.mono .amp{font-family:var(--display);font-size:60px;font-style:italic;fill:var(--marigold)}
+
+/* 1 · cover */
+.cover{justify-content:center;padding-bottom:150px}
+.cover .names{font-family:var(--script);font-size:68px;color:var(--plum);line-height:1;margin-top:10px}
+.cover .names .amp{font-family:var(--display);font-style:italic;font-size:.5em;color:var(--marigold);margin:0 .1em;vertical-align:.25em}
+.cover .sub{font-family:var(--display);font-style:italic;font-size:20px;color:var(--ink-soft);margin-top:4px}
+.cover .portrait{width:290px;margin-top:4px}
+.cover .dates{font-family:var(--display);font-size:20px;letter-spacing:.18em;margin-top:2px;color:var(--ink)}
+
+/* 2 · invitation (the site's kankotri, sized for the page) */
+.inv{justify-content:center;padding-top:40px}
+.inv .kank{padding:40px 26px 30px;box-shadow:none;width:100%}
+.inv .kank p{font-size:17px;margin:10px 0}
+.inv .kank .who{font-size:50px}
+.inv .badges{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:16px}
+.badge{width:82px;padding:8px 0 6px;border-radius:40px 40px 12px 12px;border:1px solid rgba(122,61,110,.35);background:rgba(255,252,245,.9)}
+.badge small{display:block;font-family:var(--hand);font-size:17px;color:var(--rose);line-height:1}
+.badge b{display:block;font-family:var(--display);font-size:34px;color:var(--plum);line-height:1.05}
+.badge span{font-size:10px;letter-spacing:.2em;color:var(--ink-soft)}
+.inv .badges i{font-family:var(--display);font-style:italic;color:var(--marigold);font-size:22px}
+
+/* 3 · both celebrations on one page */
+.evp{padding-top:44px}
+.evp .eyebrow{margin-bottom:2px}
+.evp h2{font-size:38px;color:var(--plum);margin-bottom:14px}
+.erow{display:grid;grid-template-columns:150px 1fr;gap:18px;width:100%;text-align:left;align-items:start}
+.arch{position:relative;width:150px;height:205px;border-radius:75px 75px 12px 12px;background-size:cover;background-position:center 18%;border:3px solid #FFFCF5;outline:1px solid rgba(184,137,59,.45);outline-offset:3px}
+.arch .dot{position:absolute;left:-10px;top:-8px;width:54px;height:54px;border-radius:50%;background:#FFFCF5;border:1.5px solid var(--rose);display:grid;place-items:center;text-align:center;line-height:1}
+.arch .dot small{display:block;font-size:8.5px;letter-spacing:.16em;color:var(--rose)}
+.arch .dot b{display:block;font-family:var(--display);font-size:22px;color:var(--plum)}
+.erow .deva{font-family:var(--deva);color:var(--marigold);font-size:18px;line-height:1.2}
+.erow h3{font-size:31px;color:var(--plum);line-height:1.05;margin-bottom:6px}
+.erow .kv{font-size:13.5px;line-height:1.45;color:var(--ink)}
+.erow .kv em{font-style:normal;font-family:var(--hand);font-size:17px;color:var(--rose);margin-right:6px}
+.erow .dir{display:inline-block;margin-top:2px;font-family:var(--hand);font-size:17px;color:var(--plum);text-decoration:underline;text-underline-offset:3px}
+.erow .tl{margin:4px 0 0}
+.erow .tl li{font-size:13px;padding:1px 0 1px 20px}
+.erow .tl b{font-size:14.5px;min-width:56px}
+.erow .tl li::before{top:7px}
+.erow .tl-h{font-size:18px;margin-top:6px}
+.divider{display:flex;align-items:center;gap:10px;width:80%;margin:16px auto;color:var(--marigold);font-size:18px}
+.divider::before,.divider::after{content:"";flex:1;border-top:1px solid rgba(184,137,59,.5)}
+
+/* 4 · closing */
+.close{justify-content:center;padding-bottom:150px}
+.close .bench{width:260px}
+.close .line{font-family:var(--display);font-style:italic;font-size:30px;color:var(--plum);margin-top:10px;line-height:1.2}
+.close .sign{font-family:var(--script);font-size:50px;color:var(--plum);margin-top:6px}
+.close .fams{font-family:var(--display);font-size:16px;color:var(--ink-soft);margin-top:10px}
+.close .site{font-family:var(--hand);font-size:19px;color:var(--rose);margin-top:16px}
+</style>
+</head>
+<body>
+
+<!-- 1 · cover -->
+<section class="page cover">
+  <div class="frame"></div>
+  <div data-mono></div>
+  <div class="names"><span data-k="groom"></span><span class="amp">&amp;</span><span data-k="bride"></span></div>
+  <div class="sub">are getting married</div>
+  <img class="portrait" src="assets/photos/nishit-heli-portrait.png" alt="">
+  <div class="dates" data-k="datesLabel"></div>
+  <img class="sky" src="assets/bg/skyline-tall.png" alt="">
+</section>
+
+<!-- 2 · invitation -->
+<section class="page inv lilac">
+  <div class="kank">
+    <div class="shlok">॥ श्री गणेशाय नमः ॥</div>
+    <p>With the blessings of our elders,<br>the <b>Salot</b> and <b>Shah</b> families joyfully invite you<br>to celebrate the wedding of</p>
+    <div class="who" data-k="groom"></div>
+    <div class="of" data-k="groomOf"></div>
+    <div class="and">&amp;</div>
+    <div class="who" data-k="bride"></div>
+    <div class="of" data-k="brideOf"></div>
+    <div class="badges" id="badges"></div>
+    <div class="fam" id="fam"></div>
+  </div>
+</section>
+
+<!-- 3 · celebrations -->
+<section class="page evp warmb">
+  <div class="frame"></div>
+  <div class="eyebrow">the celebrations</div>
+  <h2>Two days, all our love</h2>
+  <div id="evs" style="width:100%"></div>
+</section>
+
+<!-- 4 · closing -->
+<section class="page close">
+  <div class="frame"></div>
+  <img class="bench" src="assets/photos/nishit-heli-bench.png" alt="">
+  <div class="line">We can't wait to<br>celebrate with you.</div>
+  <div class="sign">with love, <span data-k="groom"></span> &amp; <span data-k="bride"></span></div>
+  <div class="fams">with the blessings of the Salot &amp; Shah families</div>
+  <img class="sky" src="assets/bg/skyline-tall.png" alt="">
+</section>
+
+<script src="config.js"></script>
+<script>
+const $ = (s) => document.querySelector(s);
+document.querySelectorAll("[data-k]").forEach((el) => (el.textContent = CONFIG[el.dataset.k] || ""));
+document.querySelectorAll("[data-mono]").forEach((el) => (el.outerHTML = MONOGRAM));
+$("#fam").innerHTML = CONFIG.families.map((f) => `<div><b>${f.name}</b>${f.note}</div>`).join("");
+$("#badges").innerHTML = CONFIG.events.map((e) => `<div class="badge"><small>${e.name.split(" ").pop()}</small><b>${e.date}</b><span>${e.mon} 2027</span></div>`).join("<i>&amp;</i>");
+$("#evs").innerHTML = CONFIG.events.map((e) => `
+  <div class="erow">
+    <div class="arch" style="background-image:url(${e.art})"><div class="dot"><div><small>${e.dow}</small><b>${e.date}</b><small>${e.mon}</small></div></div></div>
+    <div>
+      <div class="deva">${e.deva}</div><h3>${e.name}</h3>
+      <div class="kv"><em>when</em>${e.day}<br><span style="padding-left:40px">${e.time}</span></div>
+      <div class="kv"><em>where</em>${e.venue}</div>
+      <a class="dir" href="${e.map}">get directions →</a>
+      ${timelineHTML(e)}
+    </div>
+  </div>`).join(`<div class="divider">✿</div>`);
+</script>
+</body>
+</html>

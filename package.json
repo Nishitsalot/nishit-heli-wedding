@@ -1,0 +1,11 @@
+{
+  "name": "nishit-heli-wedding",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "pdf": "node scripts/build-pdf.js"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.65.1"
+  }
+}

@@ -1,0 +1,15 @@
+node_modules
+scripts
+server.js
+.DS_Store
+# large originals / art not used by the site (web-sized copies are used instead)
+assets/bg/Mandap Cropped Wedding Banner.jpg
+assets/bg/Sepia Skylines of New York and Mumbai.png
+assets/bg/Transatlantic Skylines_ New York and Mumbai.png
+assets/bg/mamera-art.jpg
+assets/bg/mandap-art.jpg
+assets/bg/mehndi-art.jpg
+assets/bg/sangeet-art4.jpg
+assets/bg/kankotri-art.jpg
+assets/bg/lights-mid.webp
+assets/bg/lights-bottom.webp

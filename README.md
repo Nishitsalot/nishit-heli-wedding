@@ -16,4 +16,9 @@ https://nishit-heli-wedding.vercel.app
     npm run pdf          # writes assets/pdf/nishit-heli-invitation.pdf
 
 ## Deploy
+Pushing to `main` deploys to production automatically (GitHub is linked to Vercel).
+Other branches get their own preview URL.
+
+Manual deploy, if ever needed:
+
     npx vercel deploy --prod --yes
